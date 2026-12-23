@@ -20,6 +20,8 @@
 
 ## What is this?
 
+This repository, `Proj-Cloud_Architect_Sidekick_MCP`, holds two servers. The main one is the ADR Intelligence MCP Server described on this page. The second is a separate, read-only server for an Obsidian vault of notes, with its own guide in [`src/VaultMcp/`](src/VaultMcp/README.md).
+
 An **enterprise-ready remote [Model Context Protocol](https://modelcontextprotocol.io/) server** that lets Claude (Claude Code, Claude.ai, Claude Desktop, or any MCP client) work with **Architectural Decision Records (ADRs)** as first-class, verifiable artifacts:
 
 - **Record** decisions in MADR style with structured, testable claims; search, version, supersede and archive them.

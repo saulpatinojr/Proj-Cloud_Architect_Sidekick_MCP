@@ -32,4 +32,23 @@
   <ItemGroup>
     <Using Include="System.Threading.ExecutionContext" Alias="ExecutionContext" />
   </ItemGroup>
+  <!--
+    Security pin for the host-side extension packages. The Functions SDK writes its own project (obj/.../WorkerExtensions.csproj)
+    and restores it without Directory.Packages.props, so a central pin never reaches it. Its extensions bring in
+    System.Text.Json 10.0.10, which has two known high severity vulnerabilities (GHSA-jhxf-6qff-p2jg, GHSA-mr7c-36pq-2g89).
+    This adds the patched version to that project after the SDK writes it and before it is restored. Remove it once the
+    "Vulnerability check for Functions host extensions" step in ci-cd.yml passes without it.
+  -->
+  <PropertyGroup>
+    <WorkerExtensionsSystemTextJsonVersion>10.0.16</WorkerExtensionsSystemTextJsonVersion>
+  </PropertyGroup>
+  <Target Name="PinWorkerExtensionsPackages" BeforeTargets="_WorkerExtensionsRestore" DependsOnTargets="_FunctionsGetPaths">
+    <Error Condition="!Exists('$(ExtensionsCsProj)')" Text="The Functions SDK did not write $(ExtensionsCsProj); the System.Text.Json security pin cannot be applied." />
+    <PropertyGroup>
+      <_WorkerExtensionsText>$([System.IO.File]::ReadAllText('$(ExtensionsCsProj)'))</_WorkerExtensionsText>
+      <_WorkerExtensionsPin>&lt;ItemGroup&gt;&lt;PackageReference Include="System.Text.Json" Version="$(WorkerExtensionsSystemTextJsonVersion)" /&gt;&lt;/ItemGroup&gt;</_WorkerExtensionsPin>
+    </PropertyGroup>
+    <WriteLinesToFile Condition="!$(_WorkerExtensionsText.Contains('System.Text.Json'))" File="$(ExtensionsCsProj)" Overwrite="true"
+                      Lines="$(_WorkerExtensionsText.Replace('&lt;/Project&gt;', '$(_WorkerExtensionsPin)&lt;/Project&gt;'))" />
+  </Target>
 </Project>
