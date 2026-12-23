@@ -4,6 +4,9 @@ All notable changes to this project are documented here. The format follows Keep
 
 ## [Unreleased]
 
+### Security
+- `Microsoft.Bcl.Cryptography` 10.0.16, pinned centrally for packages that bring it in indirectly (`Directory.Packages.props`), and `System.Text.Json` 10.0.16 in the extensions project the Functions SDK generates (`src/AdrMcp.Functions/AdrMcp.Functions.csproj`), which no central pin reaches. Both close high severity advisories: [GHSA-jhxf-6qff-p2jg](https://github.com/advisories/GHSA-jhxf-6qff-p2jg) and [GHSA-mr7c-36pq-2g89](https://github.com/advisories/GHSA-mr7c-36pq-2g89).
+
 ### Changed
 - `docs/12-entra-sign-in-checklist.md`: A1 and A2 are decided (owner, 2026-11-07, recorded on [issue #27](https://github.com/saulpatinojr/Proj-Cloud_Architect_Sidekick_MCP/issues/27)): the owner alone as `Adr.Admin` with no group yet, and no support for the Copilot cloud agent (no APIM gateway). A3 still waits on F3.
 
